@@ -234,6 +234,24 @@ def render_table(result: dict) -> str:
         lines.append(f"| 实际盈亏 | | {result['actual_pnl']:.2f} |")
     if any(_missing_state(result, k) != "none" for k in FACTORS):
         lines.append("| 说明 | | — = 该 Greek 未提供，其贡献落入残差；* = 部分腿缺失 |")
+
+    # 分项按两位小数显示、小计按未舍入值计算，两者相加可能差 0.01 元。
+    # 出现这种尾差时显式说明，避免读者把显示差异误当成算错。
+    rounding_gap = False
+    for layer in LAYERS:
+        shown = sum(round(result["factor_totals"][k], 2) for k in LAYER_FACTORS[layer])
+        if abs(shown - round(result["layer_totals"][layer], 2)) >= 0.005:
+            rounding_gap = True
+            break
+    if not rounding_gap:
+        shown_total = sum(
+            round(result["factor_totals"][k], 2)
+            for layer in LAYERS for k in LAYER_FACTORS[layer]
+        )
+        if abs(shown_total - round(result["attributed_total"], 2)) >= 0.005:
+            rounding_gap = True
+    if rounding_gap:
+        lines.append("| 注 | | 分项显示两位小数、小计按未舍入值计算，逐项相加与层小计可能有 0.01 元尾差 |")
     return "\n".join(lines)
 
 
