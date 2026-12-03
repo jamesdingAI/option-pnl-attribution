@@ -1,0 +1,133 @@
+{
+  "market": {
+    "dS": 0.03,
+    "dSigma": -1.0,
+    "dT": 1.0
+  },
+  "per_leg": [
+    {
+      "contract": "510300-P-4.00",
+      "side": "buy",
+      "qty": 1.0,
+      "multiplier": 10000.0,
+      "scale": 10000.0,
+      "market": {
+        "dS": 0.03,
+        "dSigma": -1.0,
+        "dT": 1.0
+      },
+      "contribution": {
+        "delta": -45.0,
+        "gamma": 1.3499999999999996,
+        "theta": -80.0,
+        "vega": -120.0,
+        "volga": 0.0,
+        "vanna": -0.0,
+        "charm": 0.0
+      },
+      "layer_contribution": {
+        "first": -245.0,
+        "second": 1.3499999999999996,
+        "cross": 0.0
+      }
+    },
+    {
+      "contract": "510300-P-4.10",
+      "side": "sell",
+      "qty": 1.0,
+      "multiplier": 10000.0,
+      "scale": -10000.0,
+      "market": {
+        "dS": 0.03,
+        "dSigma": -1.0,
+        "dT": 1.0
+      },
+      "contribution": {
+        "delta": 104.99999999999999,
+        "gamma": -2.25,
+        "theta": 130.0,
+        "vega": 200.0,
+        "volga": -0.0,
+        "vanna": 0.0,
+        "charm": -0.0
+      },
+      "layer_contribution": {
+        "first": 435.0,
+        "second": -2.25,
+        "cross": 0.0
+      }
+    },
+    {
+      "contract": "510300-C-4.30",
+      "side": "sell",
+      "qty": 1.0,
+      "multiplier": 10000.0,
+      "scale": -10000.0,
+      "market": {
+        "dS": 0.03,
+        "dSigma": -1.0,
+        "dT": 1.0
+      },
+      "contribution": {
+        "delta": -90.0,
+        "gamma": -2.25,
+        "theta": 120.0,
+        "vega": 200.0,
+        "volga": -0.0,
+        "vanna": 0.0,
+        "charm": -0.0
+      },
+      "layer_contribution": {
+        "first": 230.0,
+        "second": -2.25,
+        "cross": 0.0
+      }
+    },
+    {
+      "contract": "510300-C-4.40",
+      "side": "buy",
+      "qty": 1.0,
+      "multiplier": 10000.0,
+      "scale": 10000.0,
+      "market": {
+        "dS": 0.03,
+        "dSigma": -1.0,
+        "dT": 1.0
+      },
+      "contribution": {
+        "delta": 36.0,
+        "gamma": 1.3499999999999996,
+        "theta": -70.0,
+        "vega": -120.0,
+        "volga": 0.0,
+        "vanna": -0.0,
+        "charm": 0.0
+      },
+      "layer_contribution": {
+        "first": -154.0,
+        "second": 1.3499999999999996,
+        "cross": 0.0
+      }
+    }
+  ],
+  "factor_totals": {
+    "delta": 5.999999999999986,
+    "gamma": -1.8000000000000007,
+    "theta": 100.0,
+    "vega": 160.0,
+    "volga": 0.0,
+    "vanna": 0.0,
+    "charm": 0.0
+  },
+  "layer_totals": {
+    "first": 266.0,
+    "second": -1.8000000000000007,
+    "cross": 0.0
+  },
+  "attributed_total": 264.2,
+  "actual_pnl": 316.0,
+  "residual": 51.80000000000001,
+  "residual_pct": 16.392405063291143,
+  "markdown_table": "| 层 | 因子 | 贡献（元） |\n|---|---|---:|\n| 一阶 | Delta（方向） | 6.00 |\n| 一阶 | Theta（时间） | 100.00 |\n| 一阶 | Vega（隐波） | 160.00 |\n| **一阶小计** | | **266.00** |\n| 二阶 | Gamma（凸性） | -1.80 |\n| 二阶 | Volga（V随σ变） | 0.00 |\n| **二阶小计** | | **-1.80** |\n| 交叉 | Vanna（交叉） | 0.00 |\n| 交叉 | Charm（Delta衰减） | 0.00 |\n| **交叉小计** | | **0.00** |\n| **归因合计** | | **264.20** |\n| 残差（未拆干净） | | 51.80 |\n| 实际盈亏 | | 316.00 |",
+  "text_chart": "因子贡献（每格约 8.0 元；← 亏 │ 赚 →）\n                                     │                    \nDelta（方向）                             │█                         +6.00\nGamma（凸性）                             │                          -1.80\nTheta（时间）                             │████████████            +100.00\nVega（隐波）                              │████████████████████    +160.00\nVolga（V随σ变）                           │                          +0.00\nVanna（交叉）                             │                          +0.00\nCharm（Delta衰减）                        │                          +0.00\n--------------------------------------------------------------\n一阶（Delta/Vega/Theta）小计      +266.00\n二阶（Gamma/Volga）   小计        -1.80\n交叉（Vanna/Charm）   小计        +0.00\n归因合计                        +264.20\n残差                           +51.80\n实际盈亏                        +316.00"
+}

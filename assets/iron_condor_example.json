@@ -1,0 +1,39 @@
+{
+  "_comment": "四腿卖出铁鹰（示意数字，非真实行情）。同一标的同一到期，全局 dS/dSigma/dT 即可；不同到期日时给单腿加 market 覆盖，见 calendar_spread_example.json。Vega 按每波动率点。",
+  "market": {
+    "dS": 0.03,
+    "dSigma": -1.0,
+    "dT": 1.0
+  },
+  "legs": [
+    {
+      "contract": "510300-P-4.00",
+      "side": "buy",
+      "qty": 1,
+      "multiplier": 10000,
+      "greeks": {"delta": -0.15, "gamma": 0.30, "theta": -0.008, "vega": 0.012}
+    },
+    {
+      "contract": "510300-P-4.10",
+      "side": "sell",
+      "qty": 1,
+      "multiplier": 10000,
+      "greeks": {"delta": -0.35, "gamma": 0.50, "theta": -0.013, "vega": 0.020}
+    },
+    {
+      "contract": "510300-C-4.30",
+      "side": "sell",
+      "qty": 1,
+      "multiplier": 10000,
+      "greeks": {"delta": 0.30, "gamma": 0.50, "theta": -0.012, "vega": 0.020}
+    },
+    {
+      "contract": "510300-C-4.40",
+      "side": "buy",
+      "qty": 1,
+      "multiplier": 10000,
+      "greeks": {"delta": 0.12, "gamma": 0.30, "theta": -0.007, "vega": 0.012}
+    }
+  ],
+  "actual_pnl": 316.0
+}

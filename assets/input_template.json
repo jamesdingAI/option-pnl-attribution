@@ -1,0 +1,35 @@
+{
+  "_comment": "Standard input for attribute_pnl.py. Illustrative numbers, not real market data. dSigma is in volatility POINTS (20% -> 18% = -2).",
+  "market": {
+    "dS": 0.05,
+    "dSigma": -2.0,
+    "dT": 1.0
+  },
+  "legs": [
+    {
+      "contract": "510300-C-4.20",
+      "side": "buy",
+      "qty": 1,
+      "multiplier": 10000,
+      "greeks": {
+        "delta": 0.50,
+        "gamma": 0.40,
+        "theta": -0.01,
+        "vega": 0.015
+      }
+    },
+    {
+      "contract": "510300-P-4.20",
+      "side": "buy",
+      "qty": 1,
+      "multiplier": 10000,
+      "greeks": {
+        "delta": -0.50,
+        "gamma": 0.40,
+        "theta": -0.01,
+        "vega": 0.015
+      }
+    }
+  ],
+  "actual_pnl": -803.0
+}

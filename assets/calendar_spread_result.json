@@ -1,0 +1,81 @@
+{
+  "market": {
+    "dS": 0.03,
+    "dSigma": -0.5,
+    "dT": 1.0
+  },
+  "per_leg": [
+    {
+      "contract": "IO2612-C-4300",
+      "side": "sell",
+      "qty": 1.0,
+      "multiplier": 300.0,
+      "scale": -300.0,
+      "market": {
+        "dS": 0.03,
+        "dSigma": -2.0,
+        "dT": 1.0
+      },
+      "contribution": {
+        "delta": -2.6999999999999997,
+        "gamma": -0.000108,
+        "theta": 360.0,
+        "vega": 540.0,
+        "volga": -0.0,
+        "vanna": 0.36,
+        "charm": 0.09
+      },
+      "layer_contribution": {
+        "first": 897.3,
+        "second": -0.000108,
+        "cross": 0.44999999999999996
+      }
+    },
+    {
+      "contract": "IO2709-C-4300",
+      "side": "buy",
+      "qty": 1.0,
+      "multiplier": 300.0,
+      "scale": 300.0,
+      "market": {
+        "dS": 0.03,
+        "dSigma": -0.5,
+        "dT": 1.0
+      },
+      "contribution": {
+        "delta": 3.1499999999999995,
+        "gamma": 6.75e-05,
+        "theta": -210.0,
+        "vega": -210.0,
+        "volga": 0.0,
+        "vanna": -0.045,
+        "charm": 0.0
+      },
+      "layer_contribution": {
+        "first": -416.85,
+        "second": 6.75e-05,
+        "cross": -0.045
+      }
+    }
+  ],
+  "factor_totals": {
+    "delta": 0.44999999999999973,
+    "gamma": -4.0499999999999995e-05,
+    "theta": 150.0,
+    "vega": 330.0,
+    "volga": 0.0,
+    "vanna": 0.315,
+    "charm": 0.09
+  },
+  "layer_totals": {
+    "first": 480.44999999999993,
+    "second": -4.0499999999999995e-05,
+    "cross": 0.40499999999999997
+  },
+  "attributed_total": 480.8549595,
+  "actual_pnl": 1210.0,
+  "residual": 729.1450405,
+  "residual_pct": 60.25992070247934,
+  "markdown_table": "| 层 | 因子 | 贡献（元） |\n|---|---|---:|\n| 一阶 | Delta（方向） | 0.45 |\n| 一阶 | Theta（时间） | 150.00 |\n| 一阶 | Vega（隐波） | 330.00 |\n| **一阶小计** | | **480.45** |\n| 二阶 | Gamma（凸性） | -0.00 |\n| 二阶 | Volga（V随σ变） | 0.00 |\n| **二阶小计** | | **-0.00** |\n| 交叉 | Vanna（交叉） | 0.32 |\n| 交叉 | Charm（Delta衰减） | 0.09 |\n| **交叉小计** | | **0.40** |\n| **归因合计** | | **480.85** |\n| 残差（未拆干净） | | 729.15 |\n| 实际盈亏 | | 1210.00 |",
+  "text_chart": "因子贡献（每格约 16.5 元；← 亏 │ 赚 →）\n                                     │                    \nDelta（方向）                             │                          +0.45\nGamma（凸性）                             │                          -0.00\nTheta（时间）                             │█████████               +150.00\nVega（隐波）                              │████████████████████    +330.00\nVolga（V随σ变）                           │                          +0.00\nVanna（交叉）                             │                          +0.32\nCharm（Delta衰减）                        │                          +0.09\n--------------------------------------------------------------\n一阶（Delta/Vega/Theta）小计      +480.45\n二阶（Gamma/Volga）   小计        -0.00\n交叉（Vanna/Charm）   小计        +0.40\n归因合计                        +480.85\n残差                          +729.15\n实际盈亏                       +1210.00"
+}

@@ -1,0 +1,26 @@
+{
+  "_comment": "日历价差示例（示意数字）：全局隐波只跌 0.5 点，但近月腿实跌 2 点，用 leg.market 覆盖 dSigma；其余字段沿用全局。不同标的的腿可同样覆盖 dS。",
+  "market": {
+    "dS": 0.03,
+    "dSigma": -0.5,
+    "dT": 1.0
+  },
+  "legs": [
+    {
+      "contract": "IO2612-C-4300",
+      "side": "sell",
+      "qty": 1,
+      "multiplier": 300,
+      "market": {"dSigma": -2.0},
+      "greeks": {"delta": 0.30, "gamma": 0.0008, "theta": -1.2, "vega": 0.90, "vanna": 0.02, "charm": -0.01}
+    },
+    {
+      "contract": "IO2709-C-4300",
+      "side": "buy",
+      "qty": 1,
+      "multiplier": 300,
+      "greeks": {"delta": 0.35, "gamma": 0.0005, "theta": -0.7, "vega": 1.40, "vanna": 0.01}
+    }
+  ],
+  "actual_pnl": 1210.0
+}
